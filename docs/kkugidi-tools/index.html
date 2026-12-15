@@ -63,7 +63,7 @@
 
   <div class="card">
     <h2>1. 집 정보</h2>
-    <label class="row"><span class="lb">평수<br><small style="color:#5f5f6b;font-size:12px">기준 표기용(계산은 관리비·체크 항목 기준)</small></span>
+    <label class="row"><span class="lb">평수<br><small style="color:#5f5f6b;font-size:12px">계산은 관리비·난방방식·체크 항목 기준 · 관리비를 비우면 평수 × 평당 9,000원으로 추정</small></span>
       <span class="field"><input id="py" type="number" min="1" max="100" placeholder="예: 12" inputmode="numeric"><em>평</em></span>
     </label>
     <label class="row"><span class="lb">난방 방식</span>
@@ -154,7 +154,7 @@
     var low  = heating * weights / 100 * 0.5;
     var high = heating * weights / 100 * 1.0;
 
-    var pyLabel = pyTyped ? py + '평' : '평수 미입력·12평 기준';
+    var pyLabel = pyTyped ? py + '평' : '12평(미입력)';
 
     ol.innerHTML = '';
     if (picked.length === 0) {
@@ -167,9 +167,11 @@
     }
 
     amountEl.textContent = won(Math.round(low/1000)*1000) + ' ~ ' + won(Math.round(high/1000)*1000);
-    basisEl.textContent =
-      '기준 ' + pyLabel + '(표기용) · 관리비 ' + won(baseBill) + (bill > 0 ? ' (입력값)' : ' (평당 9,000원 가정)') +
-      ' · 난방 비중 ' + Math.round(heatingShare*100) + '% · 체크 항목 영향도 ' + weights + '점';
+    // 평수는 관리비를 비웠을 때만 계산의 실제 기준이 된다. 두 경우를 같은 문장으로 쓰면 거짓 표기가 된다.
+    var rest = ' · 난방 비중 ' + Math.round(heatingShare*100) + '% · 체크 항목 영향도 ' + weights + '점';
+    basisEl.textContent = bill > 0
+      ? '기준 ' + pyLabel + '(표기용) · 관리비 ' + won(bill) + ' 입력값' + rest
+      : pyLabel + ' × 평당 9,000원 = ' + won(baseBill) + ' 추정' + rest;
 
     // 정렬(영향도순)과 안내가 싸우지 않도록, 0원 항목은 별도 칸으로 분리해 보여준다
     orderTitle.hidden = false;
