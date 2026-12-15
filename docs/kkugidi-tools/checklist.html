@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울철 관리비 누수 30초 점검 체크리스트 (자취·원룸)</title>
+<meta name="description" content="자취·원룸 겨울철 관리비가 새는 곳 10곳을 30초에 점검하세요. 체크만 하면 지금 바로 할 것과 돈 드는 것을 나눠 순서대로 알려드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="겨울철 관리비 누수 30초 점검 체크리스트">
+<meta property="og:description" content="창문 틈부터 대기전력까지 10곳. 체크하면 오늘 0원으로 할 일부터 순서대로 정리됩니다.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{--ink:#1b1b1f;--sub:#5f5f6b;--line:#e6e6ec;--bg:#fafafc;--accent:#2f6bff;--warn:#e8552b;--free:#0d8a5f;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all}
+  .wrap{max-width:520px;margin:0 auto;padding:20px 18px 48px}
+  h1{font-size:21px;line-height:1.35;margin:8px 0 6px;text-wrap:balance}
+  .lead{color:var(--sub);font-size:14px;margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .card h2 small{font-weight:500;font-size:12px;color:var(--sub)}
+  label.item{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #f1f1f5;font-size:14px;cursor:pointer}
+  label.item:last-child{border-bottom:0}
+  label.item .txt{flex:1}
+  label.item .txt b{font-weight:600}
+  label.item .meta{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+  input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;margin:2px 0 0;border:2px solid #9b9baa;border-radius:6px;background:#fff;display:grid;place-content:center;cursor:pointer;transition:background .12s,border-color .12s}
+  input[type=checkbox]:hover{border-color:#5f5f6b}
+  input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+  input[type=checkbox]:checked::after{content:"";width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  input[type=checkbox]:focus-visible{outline:3px solid #c9d8ff;outline-offset:2px}
+  .cost{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;font-weight:600}
+  .cost.c0{background:#e6f6ee;color:var(--free)}
+  .cost.c1{background:#eef2ff;color:#3550c9}
+  .cost.c2{background:#fff3e8;color:#b4551f}
+  .cost.c3{background:#fdeaea;color:var(--warn)}
+  .bar{height:6px;border-radius:99px;background:#ececf2;overflow:hidden;margin:6px 0 2px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .count{font-size:12px;color:var(--sub);font-weight:600}
+  button{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:var(--accent);cursor:pointer;font-family:inherit}
+  button:active{opacity:.85}
+  .result{display:none}
+  .result.on{display:block}
+  .result .card h3{font-size:13px;margin:14px 0 6px;color:var(--sub);font-weight:700;letter-spacing:.01em}
+  .result .card h3:first-of-type{margin-top:4px}
+  ol{padding-left:20px;margin:6px 0 0}
+  ol li{margin-bottom:7px;font-size:14px}
+  .tag{display:inline-block;font-size:11px;background:#eef2ff;color:#3550c9;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;font-weight:700}
+  .empty{font-size:13px;color:var(--sub);margin:4px 0 0}
+  .note{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.5}
+  a.cta{display:block;background:#111;color:#fff;border-radius:14px;padding:15px;text-align:center;font-weight:700;font-size:15px;text-decoration:none}
+  a.cta small{display:block;font-weight:400;font-size:12px;color:#c9c9d4;margin-top:4px}
+  a.back{display:inline-block;font-size:13px;color:var(--sub);margin:0 0 6px;text-decoration:none}
+  .reset{margin-top:12px;text-align:center}
+  .reset button{background:none;color:var(--sub);font-weight:500;font-size:12px;padding:6px}
+  .disc{font-size:11px;color:#9a9aa5;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 관리비 누수 계산기</a>
+  <h1>겨울철 관리비 누수 30초 점검</h1>
+  <p class="lead">자취·원룸 기준, 새는 곳 10곳입니다. 해당되는 것만 체크하세요. <b>돈 안 드는 것부터</b> 순서대로 정리해 드립니다.</p>
+
+  <div class="card">
+    <h2>점검 진행 <span class="count" id="count">0 / 10</span></h2>
+    <div class="bar"><i id="progress"></i></div>
+  </div>
+
+  <div class="card">
+    <h2>1. 창문·문 <small>새는 열의 대부분</small></h2>
+    <label class="item"><input type="checkbox" data-w="8" data-name="창문 틈 문풍지 붙이기" data-cost="1" data-id="c1"><span class="txt"><b>창문 틈에 문풍지를 안 했다</b><span class="meta">제일 싸고 체감이 큼 · 10분<span class="cost c1">5천원 이하</span></span></span></label>
+    <label class="item"><input type="checkbox" data-w="4" data-name="창문 뽁뽁이·단열필름" data-cost="2" data-id="c2"><span class="txt"><b>창문에 뽁뽁이·단열필름을 안 붙였다</b><span class="meta">유리로 빠지는 열을 줄임 · 30분<span class="cost c2">1만원 이하</span></span></span></label>
+    <label class="item"><input type="checkbox" data-w="5" data-name="현관문 하단 문풍지·발매트" data-cost="1" data-id="c3"><span class="txt"><b>현관문 밑으로 바람이 들어온다</b><span class="meta">손을 대보면 바로 알 수 있음 · 15분<span class="cost c1">1만원 이하</span></span></span></label>
+    <label class="item"><input type="checkbox" data-w="7" data-name="두꺼운 암막커튼" data-cost="3" data-id="c4"><span class="txt"><b>커튼이 얇은 편이다</b><span class="meta">밤에 복사열이 그대로 나감 · 1시간<span class="cost c3">돈 듦(3만원대)</span></span></span></label>
+  </div>
+
+  <div class="card">
+    <h2>2. 구멍·틈 <small>의외로 큰 구멍</small></h2>
+    <label class="item"><input type="checkbox" data-w="3" data-name="콘센트·배관 단열패드" data-cost="1" data-id="c5"><span class="txt"><b>콘센트·배관 구멍을 막지 않았다</b><span class="meta">벽 타고 찬 바람이 들어옴 · 20분<span class="cost c1">5천원 이하</span></span></span></label>
+    <label class="item"><input type="checkbox" data-w="2" data-name="에어컨 배관 구멍·환풍기 틈 막기" data-cost="1" data-id="c6"><span class="txt"><b>에어컨 배관 구멍·환풍기 틈이 열려 있다</b><span class="meta">겨울엔 그대로 외풍 통로 · 20분<span class="cost c1">5천원 이하</span></span></span></label>
+  </div>
+
+  <div class="card">
+    <h2>3. 보일러·온도 <small>돈 0원</small></h2>
+    <label class="item"><input type="checkbox" data-w="5" data-name="보일러 외출모드 쓰기" data-cost="0" data-id="c7"><span class="txt"><b>외출모드를 안 쓰고 하루 종일 켜둔다</b><span class="meta">빈집 난방이 제일 비쌈 · 1분<span class="cost c0">0원</span></span></span></label>
+    <label class="item"><input type="checkbox" data-w="3" data-name="실내 온도 1도 낮추기" data-cost="0" data-id="c8"><span class="txt"><b>실내 온도를 22도 이상으로 둔다</b><span class="meta">20~21도로 내려도 충분 · 1분<span class="cost c0">0원</span></span></span></label>
+    <label class="item"><input type="checkbox" data-w="2" data-name="습도 유지(가습)" data-cost="0" data-id="c9"><span class="txt"><b>건조해서 온도를 자꾸 올린다</b><span class="meta">습도가 오르면 같은 온도가 덜 춥다 · 즉시<span class="cost c0">0원</span></span></span></label>
+  </div>
+
+  <div class="card">
+    <h2>4. 전기 <small>관리비의 나머지</small></h2>
+    <label class="item"><input type="checkbox" data-w="2" data-name="대기전력 차단(멀티탭 끄기)" data-cost="0" data-id="c10"><span class="txt"><b>안 쓰는 기기의 멀티탭을 안 끈다</b><span class="meta">대기전력만으로도 매달 나감 · 1분<span class="cost c0">0원</span></span></span></label>
+  </div>
+
+  <button id="run">점검 결과 보기</button>
+
+  <div class="result" id="result">
+    <div class="card">
+      <h2>점검 결과 <small id="hit"></small></h2>
+      <h3>지금 0원으로 바로 (오늘 안에)</h3>
+      <ol id="free"></ol>
+      <p class="empty" id="freeEmpty">해당 항목이 없습니다.</p>
+
+      <h3>돈이 조금 들어가는 것 (순서대로)</h3>
+      <ol id="paid"></ol>
+      <p class="empty" id="paidEmpty">해당 항목이 없습니다.</p>
+
+      <p class="note">※ 항목별 영향도는 공개된 절약 가이드의 범위를 가정해 매긴 <b>상대 점수</b>입니다. 집 구조·기밀성·요금제에 따라 실제 차이는 달라집니다. 같은 항목을 계산기에 체크하면 이번 달 예상 누수액을 숫자로 볼 수 있습니다.</p>
+    </div>
+
+    <a class="cta" href="./index.html">내 집 예상 누수액 계산하기 →<small>평수·관리비 입력 30초 · 무료</small></a>
+    <div class="reset"><button id="reset">체크 초기화</button></div>
+  </div>
+
+  <p class="disc">만든 곳: 꾸기디 · 2026-12 · 이 체크리스트는 정보 제공용이며 손해배상 책임을 지지 않습니다.</p>
+</div>
+
+<script>
+(function(){
+  var KEY = 'kkugidi-winter-checklist-v1';
+  var boxes = [].slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var countEl = document.getElementById('count');
+  var barEl = document.getElementById('progress');
+
+  function save(){
+    try{
+      var on = boxes.filter(function(b){return b.checked;}).map(function(b){return b.dataset.id;});
+      localStorage.setItem(KEY, JSON.stringify(on));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY); if(!raw) return;
+      var on = JSON.parse(raw) || [];
+      boxes.forEach(function(b){ b.checked = on.indexOf(b.dataset.id) > -1; });
+    }catch(e){}
+  }
+  function progress(){
+    var n = boxes.filter(function(b){return b.checked;}).length;
+    countEl.textContent = n + ' / ' + boxes.length;
+    barEl.style.width = (n / boxes.length * 100) + '%';
+    return n;
+  }
+
+  boxes.forEach(function(b){ b.addEventListener('change', function(){ progress(); save(); }); });
+
+  document.getElementById('run').addEventListener('click', function(){
+    var picked = boxes.filter(function(b){return b.checked;})
+      .map(function(b){ return {n:b.dataset.name, w:Number(b.dataset.w), c:Number(b.dataset.cost)}; });
+
+    // 0원 항목은 영향도 순, 돈 드는 항목은 비용이 싼 것부터 → 같은 비용이면 영향도 순
+    var free = picked.filter(function(x){return x.c === 0;}).sort(function(a,b){return b.w - a.w;});
+    var paid = picked.filter(function(x){return x.c > 0;}).sort(function(a,b){return (a.c - b.c) || (b.w - a.w);});
+
+    function fill(el, arr){
+      el.innerHTML = '';
+      arr.forEach(function(x, i){
+        var li = document.createElement('li');
+        li.innerHTML = '<b>' + (i+1) + '. ' + x.n + '</b>';
+        if (i === 0) li.innerHTML += ' <span class="tag">먼저</span>';
+        el.appendChild(li);
+      });
+    }
+    fill(document.getElementById('free'), free);
+    fill(document.getElementById('paid'), paid);
+    document.getElementById('freeEmpty').style.display = free.length ? 'none' : 'block';
+    document.getElementById('paidEmpty').style.display = paid.length ? 'none' : 'block';
+
+    var hit = document.getElementById('hit');
+    if (picked.length === 0){
+      hit.textContent = '체크된 항목 없음';
+    } else {
+      var score = picked.reduce(function(s,x){return s + x.w;}, 0);
+      hit.textContent = picked.length + '곳 해당 · 영향도 ' + score + '점';
+    }
+
+    document.getElementById('result').classList.add('on');
+    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    progress(); save();
+    document.getElementById('result').classList.remove('on');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  load(); progress();
+})();
+</script>
+</body>
+</html>

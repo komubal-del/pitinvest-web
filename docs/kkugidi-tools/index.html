@@ -10,62 +10,78 @@
 <meta property="og:description" content="30초 점검으로 이번 달 관리비 누수액과 먼저 손볼 곳을 알려드립니다.">
 <meta name="twitter:card" content="summary">
 <style>
-  :root{--ink:#1b1b1f;--sub:#6b6b76;--line:#e6e6ec;--bg:#fafafc;--accent:#2f6bff;--warn:#ff6b3d;}
+  :root{--ink:#1b1b1f;--sub:#5f5f6b;--line:#e6e6ec;--bg:#fafafc;--accent:#2f6bff;--warn:#ff6b3d;}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all}
   .wrap{max-width:520px;margin:0 auto;padding:20px 18px 48px}
-  h1{font-size:21px;line-height:1.35;margin:8px 0 6px}
+  h1{font-size:21px;line-height:1.35;margin:8px 0 8px;text-wrap:balance}
   .lead{color:var(--sub);font-size:14px;margin:0 0 20px}
+  .lead span{display:block}
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
   .card h2{font-size:15px;margin:0 0 12px}
   label.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1f1f5;font-size:14px}
   label.row:last-child{border-bottom:0}
-  label.row span{flex:1}
-  input[type=number],select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;width:110px;text-align:right;background:#fff}
-  input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
-  button{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:var(--accent);cursor:pointer}
+  label.row > span.lb{flex:1;line-height:1.4}
+  .field{display:flex;align-items:center;gap:4px;border:1px solid #d6d6e0;border-radius:10px;background:#fff;padding:0 9px;height:40px}
+  .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #e8efff}
+  .field input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;width:96px;text-align:right;padding:0;color:var(--ink);font-family:inherit}
+  .field input::placeholder{color:#9a9aa8;opacity:1}
+  .field em{font-style:normal;font-size:13px;color:var(--sub);flex:0 0 auto}
+  select{border:1px solid #d6d6e0;border-radius:10px;padding:8px 10px;font-size:14px;background:#fff;font-family:inherit;max-width:160px}
+  input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;border:2px solid #9b9baa;border-radius:6px;background:#fff;display:grid;place-content:center;cursor:pointer;transition:background .12s,border-color .12s}
+  input[type=checkbox]:hover{border-color:#5f5f6b}
+  input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+  input[type=checkbox]:checked::after{content:"";width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  input[type=checkbox]:focus-visible{outline:3px solid #c9d8ff;outline-offset:2px}
+  label.row:has(input[type=checkbox]){cursor:pointer}
+  button{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:var(--accent);cursor:pointer;font-family:inherit}
   button:active{opacity:.85}
   .result{display:none}
   .result.on{display:block}
   .big{font-size:26px;font-weight:800;letter-spacing:-.5px}
-  .big small{font-size:13px;font-weight:500;color:var(--sub)}
-  .note{font-size:12px;color:var(--sub);margin-top:8px}
+  .big small{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:0}
+  .note{font-size:12px;color:var(--sub);margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}
   ol{padding-left:20px;margin:10px 0 0}
   #order{list-style:none;padding-left:0}
   ol li{margin-bottom:8px;font-size:14px}
   .tag{display:inline-block;font-size:11px;background:#eef2ff;color:#3550c9;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
-  .cta{background:#111;color:#fff;border-radius:14px;padding:15px;text-align:center;font-weight:700;font-size:15px}
-  .cta small{display:block;font-weight:400;font-size:12px;color:#c9c9d4;margin-top:4px}
+  a.cta{display:block;background:#111;color:#fff;border-radius:14px;padding:15px;text-align:center;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:14px}
+  a.cta small{display:block;font-weight:400;font-size:12px;color:#c9c9d4;margin-top:4px}
+  a.cta:active{opacity:.85}
   .disc{font-size:11px;color:#9a9aa5;margin-top:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>우리 집, 어디서 새고 있을까?</h1>
-  <p class="lead">30초 점검. 해당되는 항목만 체크하면 <b>먼저 손볼 곳</b>부터 알려드립니다.</p>
+  <p class="lead"><span>30초 점검. 해당되는 항목만 체크하세요.</span><span><b>먼저 손볼 곳</b>부터 순서대로 알려드립니다.</span></p>
 
   <div class="card">
     <h2>1. 집 정보</h2>
-    <label class="row"><span>평수</span><input id="py" type="number" min="1" max="100" value="12" inputmode="numeric"> </label>
-    <label class="row"><span>난방 방식</span>
+    <label class="row"><span class="lb">평수</span>
+      <span class="field"><input id="py" type="number" min="1" max="100" placeholder="예: 12" inputmode="numeric"><em>평</em></span>
+    </label>
+    <label class="row"><span class="lb">난방 방식</span>
       <select id="heat">
         <option value="1.0">개별 도시가스</option>
         <option value="0.9">중앙난방</option>
         <option value="1.15">전기·히트펌프</option>
       </select>
     </label>
-    <label class="row"><span>겨울 월 관리비(관리비+난방)</span><input id="bill" type="number" min="0" step="1000" placeholder="예: 180000" inputmode="numeric"></label>
+    <label class="row"><span class="lb">겨울 월 관리비<br><small style="color:#5f5f6b;font-size:12px">관리비 + 난방 포함</small></span>
+      <span class="field"><input id="bill" type="text" inputmode="numeric" placeholder="예: 180,000"><em>원</em></span>
+    </label>
   </div>
 
   <div class="card">
     <h2>2. 해당되는 항목</h2>
-    <label class="row"><span>창문 틈에 문풍지를 안 했다</span><input type="checkbox" data-w="8" data-name="창문 문풍지"></label>
-    <label class="row"><span>현관문 밑으로 바람이 들어온다</span><input type="checkbox" data-w="5" data-name="현관문 문풍지·발매트"></label>
-    <label class="row"><span>콘센트·배관 구멍을 막지 않았다</span><input type="checkbox" data-w="3" data-name="콘센트·배관 단열패드"></label>
-    <label class="row"><span>커튼이 얇은 편이다</span><input type="checkbox" data-w="7" data-name="두꺼운 암막커튼"></label>
-    <label class="row"><span>외출모드를 안 쓰고 하루 종일 켜둔다</span><input type="checkbox" data-w="5" data-name="보일러 외출모드"></label>
-    <label class="row"><span>실내 온도를 22도 이상으로 둔다</span><input type="checkbox" data-w="3" data-name="실내 온도 1도 낮추기"></label>
-    <label class="row"><span>건조해서 온도를 자꾸 올린다</span><input type="checkbox" data-w="2" data-name="습도 유지(가습)"></label>
+    <label class="row"><span class="lb">창문 틈에 문풍지를 안 했다</span><input type="checkbox" data-w="8" data-name="창문 문풍지"></label>
+    <label class="row"><span class="lb">현관문 밑으로 바람이 들어온다</span><input type="checkbox" data-w="5" data-name="현관문 문풍지·발매트"></label>
+    <label class="row"><span class="lb">콘센트·배관 구멍을 막지 않았다</span><input type="checkbox" data-w="3" data-name="콘센트·배관 단열패드"></label>
+    <label class="row"><span class="lb">커튼이 얇은 편이다</span><input type="checkbox" data-w="7" data-name="두꺼운 암막커튼"></label>
+    <label class="row"><span class="lb">외출모드를 안 쓰고 하루 종일 켜둔다</span><input type="checkbox" data-w="5" data-name="보일러 외출모드"></label>
+    <label class="row"><span class="lb">실내 온도를 22도 이상으로 둔다</span><input type="checkbox" data-w="3" data-name="실내 온도 1도 낮추기"></label>
+    <label class="row"><span class="lb">건조해서 온도를 자꾸 올린다</span><input type="checkbox" data-w="2" data-name="습도 유지(가습)"></label>
   </div>
 
   <button id="run">점검하기</button>
@@ -79,9 +95,7 @@
       <p class="note">※ 난방비 비중과 항목별 영향은 공개된 절약 가이드의 범위를 가정해 계산한 <b>추정치</b>입니다. 실제 고지서 금액은 집 구조·기밀성·요금제에 따라 달라집니다.</p>
     </div>
 
-    <div class="cta">체크리스트 받기 → 스레드에 '관리비' 댓글
-      <small>12월 점검표 · 원룸 입주 준비물 40개 · 고정비 점검표 (무료)</small>
-    </div>
+    <a class="cta" href="./checklist.html">체크리스트 30초 점검 →<small>창문 틈부터 대기전력까지 10곳 · 무료</small></a>
   </div>
 
   <p class="disc">만든 곳: 꾸기디 · 2026-12 · 이 도구는 정보 제공용이며 손해배상 책임을 지지 않습니다.</p>
@@ -89,12 +103,23 @@
 
 <script>
 (function(){
+  var billInput = document.getElementById('bill');
+
+  // 금액 입력: 숫자만 남기고 천 단위 콤마를 다시 그린다
+  function formatBill(){
+    var digits = billInput.value.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
+    billInput.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  billInput.addEventListener('input', formatBill);
+  billInput.addEventListener('blur', formatBill);
+
   var run = document.getElementById('run');
   run.addEventListener('click', function(){
-    var py = Math.max(1, Number(document.getElementById('py').value) || 12);
+    var pyRaw = document.getElementById('py').value;
+    var pyTyped = Number(pyRaw) > 0;
+    var py = pyTyped ? Math.max(1, Math.min(100, Number(pyRaw))) : 12;
     var heat = Number(document.getElementById('heat').value) || 1;
-    var billRaw = document.getElementById('bill').value;
-    var bill = billRaw ? Math.max(0, Number(billRaw)) : 0;
+    var bill = Math.max(0, Number(billInput.value.replace(/[^\d]/g, '')) || 0);
     var boxes = [].slice.call(document.querySelectorAll('input[type=checkbox]'));
     var picked = boxes.filter(function(b){ return b.checked; })
                       .map(function(b){ return {n: b.dataset.name, w: Number(b.dataset.w)}; })
@@ -109,6 +134,7 @@
     var low  = heating * weights / 100 * 0.5;
     var high = heating * weights / 100 * 1.0;
 
+    var pyLabel = pyTyped ? py + '평' : '평수 미입력·12평 기준';
     var amountEl = document.getElementById('amount');
     if (picked.length === 0) {
       amountEl.textContent = '0원';
@@ -116,7 +142,7 @@
     } else {
       amountEl.textContent = won(Math.round(low/1000)*1000) + ' ~ ' + won(Math.round(high/1000)*1000);
       document.getElementById('basis').textContent =
-        '기준 관리비 ' + won(baseBill) + (bill > 0 ? ' (입력값)' : ' (평당 9,000원 가정)') +
+        '기준 ' + pyLabel + ' · 관리비 ' + won(baseBill) + (bill > 0 ? ' (입력값)' : ' (평당 9,000원 가정)') +
         ' · 난방 비중 ' + Math.round(heatingShare*100) + '% · 체크 항목 영향도 ' + weights + '점';
     }
 
@@ -131,7 +157,7 @@
         if (i === 0) li.innerHTML += ' <span class="tag">먼저</span>';
         ol.appendChild(li);
       });
-      ol.innerHTML += '<li style="color:#6b6b76;font-size:13px">1번부터 순서대로. 4번 이후는 돈이 들어가니 1~3번을 먼저 끝내세요.</li>';
+      ol.innerHTML += '<li style="color:#5f5f6b;font-size:13px">1번부터 순서대로. 4번 이후는 돈이 들어가니 1~3번을 먼저 끝내세요.</li>';
     }
 
     document.getElementById('result').classList.add('on');
