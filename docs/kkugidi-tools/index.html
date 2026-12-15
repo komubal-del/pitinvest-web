@@ -45,6 +45,11 @@
   #order{list-style:none;padding-left:0}
   ol li{margin-bottom:8px;font-size:14px}
   .tag{display:inline-block;font-size:11px;background:#eef2ff;color:#3550c9;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .listTitle{font-size:13px;font-weight:700;margin:16px 0 0}
+  .listTitle em{font-style:normal;font-weight:500;color:var(--sub)}
+  .zero{background:#eff8f2;border:1px solid #cbe6d4;border-radius:12px;padding:10px 12px;margin:14px 0 0;font-size:13.5px;line-height:1.5}
+  .zero .zt{font-weight:700;color:#28743f}
+  .zero .zl{color:#2f5d3c}
   a.cta{display:block;background:#111;color:#fff;border-radius:14px;padding:15px;text-align:center;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:14px}
   a.cta small{display:block;font-weight:400;font-size:12px;color:#c9c9d4;margin-top:4px}
   a.cta:active{opacity:.85}
@@ -58,7 +63,7 @@
 
   <div class="card">
     <h2>1. 집 정보</h2>
-    <label class="row"><span class="lb">평수</span>
+    <label class="row"><span class="lb">평수<br><small style="color:#5f5f6b;font-size:12px">기준 표기용(계산은 관리비·체크 항목 기준)</small></span>
       <span class="field"><input id="py" type="number" min="1" max="100" placeholder="예: 12" inputmode="numeric"><em>평</em></span>
     </label>
     <label class="row"><span class="lb">난방 방식</span>
@@ -91,6 +96,8 @@
       <h2>점검 결과</h2>
       <div class="big"><span id="amount">—</span> <small>월 예상 누수액</small></div>
       <p class="note" id="basis"></p>
+      <div class="zero" id="zero" hidden><span class="zt">오늘 0원으로 끝낼 것</span><span class="zl" id="zeroList"></span></div>
+      <p class="listTitle" id="orderTitle">먼저 손볼 곳 <em>(영향도순)</em></p>
       <ol id="order"></ol>
       <p class="note">※ 난방비 비중과 항목별 영향은 일반적으로 알려진 절약 가이드의 범위를 가정해 계산한 <b>추정치</b>입니다. 실제 고지서 금액은 집 구조·기밀성·요금제에 따라 달라집니다.</p>
     </div>
@@ -104,6 +111,18 @@
 <script>
 (function(){
   var billInput = document.getElementById('bill');
+  var pyInput = document.getElementById('py');
+  var heatSelect = document.getElementById('heat');
+  var boxes = [].slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var run = document.getElementById('run');
+  var resultEl = document.getElementById('result');
+  var amountEl = document.getElementById('amount');
+  var basisEl = document.getElementById('basis');
+  var zeroBox = document.getElementById('zero');
+  var zeroList = document.getElementById('zeroList');
+  var orderTitle = document.getElementById('orderTitle');
+  var ol = document.getElementById('order');
+  var shown = false;
 
   // 금액 입력: 숫자만 남기고 천 단위 콤마를 다시 그린다
   function formatBill(){
@@ -113,14 +132,15 @@
   billInput.addEventListener('input', formatBill);
   billInput.addEventListener('blur', formatBill);
 
-  var run = document.getElementById('run');
-  run.addEventListener('click', function(){
-    var pyRaw = document.getElementById('py').value;
+  function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+
+  // 결과 그리기: 점검하기를 누른 뒤에는 입력·체크가 바뀔 때마다 같은 함수로 다시 계산한다
+  function calc(){
+    var pyRaw = pyInput.value;
     var pyTyped = Number(pyRaw) > 0;
     var py = pyTyped ? Math.max(1, Math.min(100, Number(pyRaw))) : 12;
-    var heat = Number(document.getElementById('heat').value) || 1;
+    var heat = Number(heatSelect.value) || 1;
     var bill = Math.max(0, Number(billInput.value.replace(/[^\d]/g, '')) || 0);
-    var boxes = [].slice.call(document.querySelectorAll('input[type=checkbox]'));
     var picked = boxes.filter(function(b){ return b.checked; })
                       .map(function(b){ return {n: b.dataset.name, w: Number(b.dataset.w), cost: Number(b.dataset.cost) || 0}; })
                       .sort(function(a,b){ return b.w - a.w; });
@@ -135,42 +155,51 @@
     var high = heating * weights / 100 * 1.0;
 
     var pyLabel = pyTyped ? py + '평' : '평수 미입력·12평 기준';
-    var amountEl = document.getElementById('amount');
-    if (picked.length === 0) {
-      amountEl.textContent = '0원';
-      document.getElementById('basis').textContent = '체크된 항목이 없습니다. 새는 곳이 없다면 잘 하고 계신 겁니다.';
-    } else {
-      amountEl.textContent = won(Math.round(low/1000)*1000) + ' ~ ' + won(Math.round(high/1000)*1000);
-      document.getElementById('basis').textContent =
-        '기준 ' + pyLabel + ' · 관리비 ' + won(baseBill) + (bill > 0 ? ' (입력값)' : ' (평당 9,000원 가정)') +
-        ' · 난방 비중 ' + Math.round(heatingShare*100) + '% · 체크 항목 영향도 ' + weights + '점';
-    }
 
-    var ol = document.getElementById('order');
     ol.innerHTML = '';
     if (picked.length === 0) {
+      amountEl.textContent = '0원';
+      basisEl.textContent = '체크된 항목이 없습니다. 새는 곳이 없다면 잘 하고 계신 겁니다.';
+      zeroBox.hidden = true;
+      orderTitle.hidden = true;
       ol.innerHTML = '<li>지금 상태를 유지하세요. 12월엔 환기 시간을 짧게 나눠 하는 것만으로도 체감이 다릅니다.</li>';
-    } else {
-      picked.forEach(function(x, i){
-        var li = document.createElement('li');
-        li.innerHTML = '<b>' + (i+1) + '. ' + x.n + '</b>';
-        if (i === 0) li.innerHTML += ' <span class="tag">먼저</span>';
-        ol.appendChild(li);
-      });
-      // 돈이 드는 항목이 실제로 포함됐을 때만 안내를 붙인다(0원 항목만 골랐거나 3개 이하면 붙이지 않음)
-      if (picked.some(function(x){ return x.cost > 0; })) {
-        var tip = document.createElement('li');
-        tip.style.cssText = 'color:#5f5f6b;font-size:13px';
-        tip.textContent = '돈이 드는 항목은 0원 항목(외출모드·실내 온도)부터 끝낸 뒤에 하세요.';
-        ol.appendChild(tip);
-      }
+      return;
     }
 
-    document.getElementById('result').classList.add('on');
-    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+    amountEl.textContent = won(Math.round(low/1000)*1000) + ' ~ ' + won(Math.round(high/1000)*1000);
+    basisEl.textContent =
+      '기준 ' + pyLabel + '(표기용) · 관리비 ' + won(baseBill) + (bill > 0 ? ' (입력값)' : ' (평당 9,000원 가정)') +
+      ' · 난방 비중 ' + Math.round(heatingShare*100) + '% · 체크 항목 영향도 ' + weights + '점';
+
+    // 정렬(영향도순)과 안내가 싸우지 않도록, 0원 항목은 별도 칸으로 분리해 보여준다
+    orderTitle.hidden = false;
+    var freeItems = picked.filter(function(x){ return x.cost === 0; });
+    if (freeItems.length) {
+      zeroBox.hidden = false;
+      zeroList.textContent = ': ' + freeItems.map(function(x){ return x.n; }).join(' · ');
+    } else {
+      zeroBox.hidden = true;
+    }
+
+    picked.forEach(function(x, i){
+      var li = document.createElement('li');
+      li.innerHTML = '<b>' + (i+1) + '. ' + x.n + '</b>';
+      if (i === 0) li.innerHTML += ' <span class="tag">먼저</span>';
+      ol.appendChild(li);
+    });
+  }
+
+  run.addEventListener('click', function(){
+    shown = true;
+    calc();
+    resultEl.classList.add('on');
+    resultEl.scrollIntoView({behavior:'smooth', block:'start'});
   });
 
-  function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  // 첫 점검 이후에는 옛 결과가 남지 않도록 바뀌는 즉시 재계산
+  function refresh(){ if (shown) calc(); }
+  [pyInput, billInput].forEach(function(el){ el.addEventListener('input', refresh); });
+  [heatSelect].concat(boxes).forEach(function(el){ el.addEventListener('change', refresh); });
 })();
 </script>
 </body>
