@@ -166,7 +166,9 @@
       return;
     }
 
-    amountEl.textContent = won(Math.round(low/1000)*1000) + ' ~ ' + won(Math.round(high/1000)*1000);
+    // 범위가 반올림 후 같은 값이면 「1,000원 ~ 1,000원」처럼 쓰지 않고 한 값으로 보여줌
+    var loWon = won(Math.round(low/1000)*1000), hiWon = won(Math.round(high/1000)*1000);
+    amountEl.textContent = loWon === hiWon ? hiWon : loWon + ' ~ ' + hiWon;
     // 평수는 관리비를 비웠을 때만 계산의 실제 기준이 된다. 두 경우를 같은 문장으로 쓰면 거짓 표기가 된다.
     var rest = ' · 난방 비중 ' + Math.round(heatingShare*100) + '% · 체크 항목 영향도 ' + weights + '점';
     basisEl.textContent = bill > 0
