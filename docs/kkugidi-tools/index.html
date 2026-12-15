@@ -75,13 +75,13 @@
 
   <div class="card">
     <h2>2. 해당되는 항목</h2>
-    <label class="row"><span class="lb">창문 틈에 문풍지를 안 했다</span><input type="checkbox" data-w="8" data-name="창문 문풍지"></label>
-    <label class="row"><span class="lb">현관문 밑으로 바람이 들어온다</span><input type="checkbox" data-w="5" data-name="현관문 문풍지·발매트"></label>
-    <label class="row"><span class="lb">콘센트·배관 구멍을 막지 않았다</span><input type="checkbox" data-w="3" data-name="콘센트·배관 단열패드"></label>
-    <label class="row"><span class="lb">커튼이 얇은 편이다</span><input type="checkbox" data-w="7" data-name="두꺼운 암막커튼"></label>
-    <label class="row"><span class="lb">외출모드를 안 쓰고 하루 종일 켜둔다</span><input type="checkbox" data-w="5" data-name="보일러 외출모드"></label>
-    <label class="row"><span class="lb">실내 온도를 22도 이상으로 둔다</span><input type="checkbox" data-w="3" data-name="실내 온도 1도 낮추기"></label>
-    <label class="row"><span class="lb">건조해서 온도를 자꾸 올린다</span><input type="checkbox" data-w="2" data-name="습도 유지(가습)"></label>
+    <label class="row"><span class="lb">창문 틈에 문풍지를 안 했다</span><input type="checkbox" data-w="8" data-name="창문 문풍지" data-cost="1"></label>
+    <label class="row"><span class="lb">현관문 밑으로 바람이 들어온다</span><input type="checkbox" data-w="5" data-name="현관문 문풍지·발매트" data-cost="1"></label>
+    <label class="row"><span class="lb">콘센트·배관 구멍을 막지 않았다</span><input type="checkbox" data-w="3" data-name="콘센트·배관 단열패드" data-cost="1"></label>
+    <label class="row"><span class="lb">커튼이 얇은 편이다</span><input type="checkbox" data-w="7" data-name="두꺼운 암막커튼" data-cost="3"></label>
+    <label class="row"><span class="lb">외출모드를 안 쓰고 하루 종일 켜둔다</span><input type="checkbox" data-w="5" data-name="보일러 외출모드" data-cost="0"></label>
+    <label class="row"><span class="lb">실내 온도를 22도 이상으로 둔다</span><input type="checkbox" data-w="3" data-name="실내 온도 1도 낮추기" data-cost="0"></label>
+    <label class="row"><span class="lb">건조해서 온도를 자꾸 올린다</span><input type="checkbox" data-w="2" data-name="습도 유지(가습)" data-cost="0"></label>
   </div>
 
   <button id="run">점검하기</button>
@@ -92,7 +92,7 @@
       <div class="big"><span id="amount">—</span> <small>월 예상 누수액</small></div>
       <p class="note" id="basis"></p>
       <ol id="order"></ol>
-      <p class="note">※ 난방비 비중과 항목별 영향은 공개된 절약 가이드의 범위를 가정해 계산한 <b>추정치</b>입니다. 실제 고지서 금액은 집 구조·기밀성·요금제에 따라 달라집니다.</p>
+      <p class="note">※ 난방비 비중과 항목별 영향은 일반적으로 알려진 절약 가이드의 범위를 가정해 계산한 <b>추정치</b>입니다. 실제 고지서 금액은 집 구조·기밀성·요금제에 따라 달라집니다.</p>
     </div>
 
     <a class="cta" href="./checklist.html">체크리스트 30초 점검 →<small>창문 틈부터 대기전력까지 10곳 · 무료</small></a>
@@ -122,7 +122,7 @@
     var bill = Math.max(0, Number(billInput.value.replace(/[^\d]/g, '')) || 0);
     var boxes = [].slice.call(document.querySelectorAll('input[type=checkbox]'));
     var picked = boxes.filter(function(b){ return b.checked; })
-                      .map(function(b){ return {n: b.dataset.name, w: Number(b.dataset.w)}; })
+                      .map(function(b){ return {n: b.dataset.name, w: Number(b.dataset.w), cost: Number(b.dataset.cost) || 0}; })
                       .sort(function(a,b){ return b.w - a.w; });
 
     var weights = picked.reduce(function(s,x){ return s + x.w; }, 0);
@@ -157,7 +157,13 @@
         if (i === 0) li.innerHTML += ' <span class="tag">먼저</span>';
         ol.appendChild(li);
       });
-      ol.innerHTML += '<li style="color:#5f5f6b;font-size:13px">1번부터 순서대로. 4번 이후는 돈이 들어가니 1~3번을 먼저 끝내세요.</li>';
+      // 돈이 드는 항목이 실제로 포함됐을 때만 안내를 붙인다(0원 항목만 골랐거나 3개 이하면 붙이지 않음)
+      if (picked.some(function(x){ return x.cost > 0; })) {
+        var tip = document.createElement('li');
+        tip.style.cssText = 'color:#5f5f6b;font-size:13px';
+        tip.textContent = '돈이 드는 항목은 0원 항목(외출모드·실내 온도)부터 끝낸 뒤에 하세요.';
+        ol.appendChild(tip);
+      }
     }
 
     document.getElementById('result').classList.add('on');
